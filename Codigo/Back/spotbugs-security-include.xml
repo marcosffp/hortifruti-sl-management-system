@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Só achados de SEGURANÇA (categoria SECURITY, inclui os detectores do Find Security Bugs). Bugs de
+     correção/estilo do SpotBugs ficam de fora de propósito: este perfil é uma análise de segurança. -->
+<FindBugsFilter>
+    <Match>
+        <Bug category="SECURITY"/>
+    </Match>
+</FindBugsFilter>

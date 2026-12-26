@@ -1,0 +1,5 @@
+-- Sanitizadores PRÓPRIOS declarados ao Find Security Bugs (taint config customizado). Só entra aqui método com
+-- teste unitário que prove a neutralização. Não adicionar métodos genéricos nem de terceiros sem revisão.
+-- LogSanitizer.safe troca CR/LF e demais caracteres de controle por '_' (CWE-117); coberto por LogSanitizerTest.
+-- Só deve ser usado em valores destinados a LOG (não neutraliza SQL, caminho de arquivo, HTML etc.).
+com/hortifruti/sl/hortifruti/util/LogSanitizer.safe(Ljava/lang/Object;)Ljava/lang/String;:SAFE

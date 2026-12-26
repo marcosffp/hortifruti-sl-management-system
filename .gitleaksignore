@@ -1,0 +1,30 @@
+# Falsos positivos do Gitleaks CONFIRMADOS um a um (Etapa 2). Cada linha é a impressão digital EXATA de um
+# achado (commit:arquivo:regra:linha) — nunca um caminho ou diretório inteiro — para que um segredo REAL
+# colocado no mesmo arquivo, em outro commit ou outra linha continue sendo detectado.
+# NÃO adicionar aqui um achado sem confirmar que o valor é fictício. Se for real: revogar/rotacionar a credencial
+# (ver docs/implementacao-etapa-2-seguranca-observabilidade-ci-cd.md, seção 'Segredo exposto').
+#
+# Os 5 achados REAIS do histórico (OpenWeather e Google OAuth, 2025) NÃO estão aqui de propósito: continuam
+# aparecendo na varredura semanal do histórico até serem rotacionados; só então registre-os abaixo,
+# com a data da rotação.
+
+# Fixture 'canário' de teste (JWT sintético com sub=canario; valida a redação de logs em logger.test.ts). Não é credencial.
+ffe3afa237b2b3c3e8c5c136951751e6e97b9dab:Codigo/Front/src/utils/logger.test.ts:jwt:6
+
+# Valor de exemplo em documentação (GOOGLE_MAPS_KEY=<MAIÚSCULAS_COM_SUBLINHADO_123>), usado para provar que o bundle não vaza segredos. Não é chave real.
+ffe3afa237b2b3c3e8c5c136951751e6e97b9dab:Codigo/Front/docs/frontend/DIAGNOSTICO_TECNICO_FRONTEND.md:generic-api-key:1433
+
+# Chave de TESTE sintética (hex repetitivo '0123456789abcdef...'), constante KEY em teste unitário. Não é credencial.
+0924e019c8a727e7678636752d298889ae475760:Codigo/Back/src/test/java/com/hortifruti/sl/hortifruti/controller/operation/OperationControllerWebTest.java:generic-api-key:80
+
+# Chave de TESTE sintética (hex repetitivo '0123456789abcdef...'), constante KEY em teste unitário. Não é credencial.
+0924e019c8a727e7678636752d298889ae475760:Codigo/Back/src/test/java/com/hortifruti/sl/hortifruti/service/notification/NotificationOperationServiceTest.java:generic-api-key:43
+
+# Credenciais REAIS do histórico, ROTACIONADAS em 2026-12-24 (valores antigos revogados; não dão mais acesso).
+# Chave da API OpenWeather (hoje o código lê ${API_TOKEN}).
+c78f7328ba89f6d3ea5d42272dfb632359e4c12f:Codigo/Back/src/main/resources/application.yml:generic-api-key:54
+c78f7328ba89f6d3ea5d42272dfb632359e4c12f:Codigo/Back/src/main/resources/application.properties:generic-api-key:37
+314ce354294677f9019979a01388d13c9ba0de90:Codigo/Back/src/main/resources/application.yml:generic-api-key:54
+314ce354294677f9019979a01388d13c9ba0de90:Codigo/Back/src/main/resources/application.properties:generic-api-key:37
+# Credencial OAuth do Google Drive (drive_credentials.json, hoje fora do versionamento).
+4093ed45a827696d3cafcafad7631b5d0d437eac:Codigo/Back/temp/google/drive_credentials.json:generic-api-key:1

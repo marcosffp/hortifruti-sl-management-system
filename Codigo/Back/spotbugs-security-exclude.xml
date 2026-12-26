@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TRIAGEM dos achados do SpotBugs + Find Security Bugs (Etapa 2). Cada <Match> é ESPECÍFICO (padrão + classe) e
+     tem status e motivo. Achado NOVO (outro padrão ou outra classe) NÃO casa aqui e reprova o job "SAST".
+     Status: FALSO-POSITIVO | RISCO-ACEITO | PENDENTE-DE-INVESTIGACAO (dívida declarada, listada no relatório semanal; hoje nenhum).
+     Proibido excluir por pacote inteiro ou por categoria. Política: docs/implementacao-etapa-2-seguranca-observabilidade-ci-cd.md -->
+<FindBugsFilter>
+    <!-- FALSO-POSITIVO: Integer.toHexString(0xff & b) com reposição do zero à esquerda (if length()==1 append '0'): conversão correta. -->
+    <Match><Bug pattern="BAD_HEXA_CONVERSION"/><Class name="com.hortifruti.sl.hortifruti.service.finance.bb.TransactionBBApiService"/></Match>
+    <!-- FALSO-POSITIVO: Integer.toHexString(0xff & b) com reposição do zero à esquerda (if length()==1 append '0'): conversão correta. -->
+    <Match><Bug pattern="BAD_HEXA_CONVERSION"/><Class name="com.hortifruti.sl.hortifruti.service.finance.sicoob.TransactionSicoobApiService"/></Match>
+    <!-- FALSO-POSITIVO: Integer.toHexString(0xff & b) com reposição do zero à esquerda (if length()==1 append '0'): conversão correta. -->
+    <Match><Bug pattern="BAD_HEXA_CONVERSION"/><Class name="com.hortifruti.sl.hortifruti.util.TransactionUtil"/></Match>
+    <!-- FALSO-POSITIVO: só registra o id da captura (Long); um número não carrega CR/LF. -->
+    <Match><Bug pattern="CRLF_INJECTION_LOGS"/><Class name="com.hortifruti.sl.hortifruti.service.purchase.nota.CapturaExtracaoAsyncService"/></Match>
+    <!-- FALSO-POSITIVO: só registra ids (Long) e inteiros (competência, versão, contagem); nenhum texto livre vai ao log. -->
+    <Match><Bug pattern="CRLF_INJECTION_LOGS"/><Class name="com.hortifruti.sl.hortifruti.service.purchase.tabelapreco.TabelaPrecoClienteDuplicacaoService"/></Match>
+    <!-- FALSO-POSITIVO: só registra ids (Long) e contagens (int); nenhum texto livre vai ao log. -->
+    <Match><Bug pattern="CRLF_INJECTION_LOGS"/><Class name="com.hortifruti.sl.hortifruti.service.purchase.tabelapreco.TabelaPrecoClienteImportService"/></Match>
+    <!-- FALSO-POSITIVO: só registra id (Long) e contagens (int); nenhum texto livre vai ao log. -->
+    <Match><Bug pattern="CRLF_INJECTION_LOGS"/><Class name="com.hortifruti.sl.hortifruti.service.purchase.tabelapreco.TabelaPrecoClienteReviewService"/></Match>
+    <!-- FALSO-POSITIVO: Constantes são assinaturas (magic bytes) de PNG/JPEG/PDF para validar upload, não chave criptográfica. -->
+    <Match><Bug pattern="HARD_CODE_KEY"/><Class name="com.hortifruti.sl.hortifruti.service.purchase.nota.NotaUploadService"/></Match>
+    <!-- RISCO-ACEITO: Lê só blobs gravados por este serviço na tabela de tokens OAuth do Google; não vem de usuário. Remover: trocar por JSON ou aplicar ObjectInputFilter (allowlist). Mesmo achado do Semgrep. -->
+    <Match><Bug pattern="OBJECT_DESERIALIZATION"/><Class name="com.hortifruti.sl.hortifruti.service.googleauth.DatabaseDataStore"/></Match>
+    <!-- FALSO-POSITIVO: o caminho é o diretório de configuração (propriedades `*.temp.directory`) + nome de arquivo fixo; nenhuma parte vem de requisição. -->
+    <Match><Bug pattern="PATH_TRAVERSAL_IN"/><Class name="com.hortifruti.sl.hortifruti.config.Base64FileDecoder"/></Match>
+    <!-- FALSO-POSITIVO: o caminho vem de CsvGeneratorService (java.io.tmpdir + nome montado com LocalDate); só o nome do arquivo é extraído. -->
+    <Match><Bug pattern="PATH_TRAVERSAL_IN"/><Class name="com.hortifruti.sl.hortifruti.service.backup.BackupService"/></Match>
+    <!-- FALSO-POSITIVO: o diretório é java.io.tmpdir e o nome é montado só com constantes e LocalDate tipado (sem separadores de caminho possíveis). -->
+    <Match><Bug pattern="PATH_TRAVERSAL_IN"/><Class name="com.hortifruti.sl.hortifruti.service.backup.CsvGeneratorService"/></Match>
+    <!-- FALSO-POSITIVO: único chamador (BackupService via GoogleFolderService) passa caminho gerado internamente em java.io.tmpdir; não há entrada externa. -->
+    <Match><Bug pattern="PATH_TRAVERSAL_IN"/><Class name="com.hortifruti.sl.hortifruti.service.backup.folders.FileUploader"/></Match>
+    <!-- FALSO-POSITIVO: o caminho é a pasta temporária gerada pelo serviço (nome do mês + UUID) a partir de LocalDate tipado. -->
+    <Match><Bug pattern="PATH_TRAVERSAL_IN"/><Class name="com.hortifruti.sl.hortifruti.service.invoice.tax.ReportTaxService"/></Match>
+    <!-- FALSO-POSITIVO: Regex <vNF>([0-9]+(?:\.[0-9]+)?)</vNF> é linear (sem quantificadores aninhados ambíguos) e roda sobre XML de retorno da Focus NFe. -->
+    <Match><Bug pattern="REDOS"/><Class name="com.hortifruti.sl.hortifruti.service.invoice.annulment.InvoiceAnnulmentService"/></Match>
+    <!-- RISCO-ACEITO: API stateless com cookie HttpOnly SameSite=None: a defesa substituta é a checagem de Origin em SecurityFilter.isForgedCrossOriginRequest (coberta por testes de back e e2e '/__attacker'). Revisar se a política de cookies mudar. -->
+    <Match><Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/><Class name="com.hortifruti.sl.hortifruti.config.auth.SecurityConfig"/></Match>
+    <!-- FALSO-POSITIVO: O SQL é montado só com constantes (colunas e grupos de '?'); todos os valores vão por PreparedStatement (preencher(ps, lote)). -->
+    <Match><Bug pattern="SQL_INJECTION_JDBC"/><Class name="com.hortifruti.sl.hortifruti.service.cielo.CieloPersistenciaService"/></Match>
+    <!-- FALSO-POSITIVO: Compara a impressão digital (hash) do PAYLOAD para idempotência; não é segredo nem credencial, logo timing attack não se aplica. -->
+    <Match><Bug pattern="UNSAFE_HASH_EQUALS"/><Class name="com.hortifruti.sl.hortifruti.service.operation.IdempotentOperationService"/></Match>
+    <!-- FALSO-POSITIVO: Redireciona para frontendUrl (configuração) + caminho fixo escolhido entre duas constantes; nenhum destino vem do usuário. -->
+    <Match><Bug pattern="UNVALIDATED_REDIRECT"/><Class name="com.hortifruti.sl.hortifruti.service.backup.oauth.GoogleOAuthService"/></Match>
+</FindBugsFilter>

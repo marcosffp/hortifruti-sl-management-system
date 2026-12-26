@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Filtro vazio: usado pela auditoria semanal para listar TODOS os achados, inclusive os triados. -->
+<FindBugsFilter>
+</FindBugsFilter>

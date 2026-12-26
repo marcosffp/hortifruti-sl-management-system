@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Pre-commit: roda localmente o que o CI roda, só nos arquivos do commit, para o erro não aparecer
+# só depois do push. Corrige o que for auto-corrigível (Biome, Spotless).
+#
+#   Front: Biome -> tsc (incremental) -> Vitest só dos testes afetados (`vitest related`)
+#   Back : Spotless nos arquivos staged -> compila -> testes relacionados (sem Testcontainers)
+#
+# Pular tudo (emergência):      git commit --no-verify
+# Pular só os testes:           SKIP_HOOK_TESTS=1 git commit ...
+# O que NÃO roda aqui (lento, fica no CI): next build, Playwright, npm audit, mvn verify completo.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+# Compatível com o bash 3.2 do macOS (sem mapfile nem arrays associativos).
+
+staged() { git diff --cached --name-only --diff-filter=ACMR -- "$@" || true; }
+
+# Separa os arquivos em FULL (staged por inteiro) e PARTIAL (ainda têm alterações fora do stage,
+# ex.: `git add -p`). Reescrever e dar `git add` num PARTIAL colocaria no commit hunks que o
+# usuário deixou de fora de propósito, então para eles o hook só verifica, sem corrigir.
+split_files() {
+  FULL=""
+  PARTIAL=""
+  while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    if git diff --quiet -- "$f"; then FULL="$FULL$f"$'\n'; else PARTIAL="$PARTIAL$f"$'\n'; fi
+  done <<<"$1"
+}
+
+# ---------- Frontend (Codigo/Front) ----------
+FRONT_FILES=$(staged 'Codigo/Front/*.ts' 'Codigo/Front/*.tsx' 'Codigo/Front/*.js' 'Codigo/Front/*.mjs' 'Codigo/Front/*.json' 'Codigo/Front/*.css')
+if [ -n "$FRONT_FILES" ]; then
+  if [ ! -d Codigo/Front/node_modules ]; then
+    echo "pre-commit: Codigo/Front/node_modules não existe. Rode 'npm ci' em Codigo/Front." >&2
+    exit 1
+  fi
+  split_files "$FRONT_FILES"
+  BIOME_FLAGS="--no-errors-on-unmatched --files-ignore-unknown=true"
+
+  echo "pre-commit: Biome (front)..."
+  if [ -n "$FULL" ]; then
+    # shellcheck disable=SC2086
+    (cd Codigo/Front && echo "$FULL" | sed 's|^Codigo/Front/||' | xargs npx biome check --write $BIOME_FLAGS)
+    echo "$FULL" | xargs git add
+  fi
+  if [ -n "$PARTIAL" ]; then
+    # shellcheck disable=SC2086
+    if ! (cd Codigo/Front && echo "$PARTIAL" | sed 's|^Codigo/Front/||' | xargs npx biome check $BIOME_FLAGS); then
+      echo "pre-commit: Biome falhou em arquivo com staging parcial (não corrigi para não stagear hunks" >&2
+      echo "            que você deixou de fora). Corrija com 'npm run lint:fix' em Codigo/Front e refaça o add." >&2
+      exit 1
+    fi
+  fi
+
+  if echo "$FRONT_FILES" | grep -qE '\.(ts|tsx)$'; then
+    echo "pre-commit: TypeScript (front)..."
+    (cd Codigo/Front && npm run --silent check-types)
+
+    SRC_TS=$(echo "$FRONT_FILES" | grep -E '^Codigo/Front/src/.*\.(ts|tsx)$' | sed 's|^Codigo/Front/||' || true)
+    if [ -n "$SRC_TS" ] && [ -z "${SKIP_HOOK_TESTS:-}" ]; then
+      echo "pre-commit: Vitest dos testes afetados (front)..."
+      # Node >= 25 liga o localStorage experimental, que sobrescreve o do jsdom e derruba testes de
+      # tela (o CI usa Node 22). Desligar o flag deixa o resultado igual ao do CI em qualquer Node.
+      NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
+      if [ "$NODE_MAJOR" -ge 25 ]; then
+        export NODE_OPTIONS="${NODE_OPTIONS:-} --no-experimental-webstorage"
+      fi
+      # shellcheck disable=SC2086
+      (cd Codigo/Front && echo "$SRC_TS" | xargs npx vitest related --run --passWithNoTests --silent=passed-only)
+    fi
+  fi
+fi
+
+# ---------- Backend (Codigo/Back) ----------
+JAVA_FILES=$(staged 'Codigo/Back/*.java')
+if [ -n "$JAVA_FILES" ]; then
+  # O Spotless (google-java-format 1.28) quebra no JDK 27 (NoSuchFieldError endPositions) e o
+  # projeto é Java 25 (pom.xml e CI). Se o Maven do shell usa outro JDK, procura um 25.
+  java_major() { "$1/bin/java" -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/'; }
+  JDK25=""
+  for H in "${JAVA_HOME:-}" \
+    "$(/usr/libexec/java_home -v 25 2>/dev/null || true)" \
+    /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home \
+    /usr/local/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home \
+    /usr/lib/jvm/temurin-25-jdk-* /usr/lib/jvm/java-25-openjdk-*; do
+    if [ -n "$H" ] && [ -x "$H/bin/java" ] && [ "$(java_major "$H")" = "25" ]; then
+      JDK25="$H"
+      break
+    fi
+  done
+  if [ -z "$JDK25" ]; then
+    echo "pre-commit: JDK 25 não encontrado; pulando as verificações do back (o CI roda tudo)." >&2
+    echo "            Instale com 'brew install openjdk@25' ou aponte JAVA_HOME para um JDK 25." >&2
+  else
+    export JAVA_HOME="$JDK25"
+    if [ -x Codigo/Back/mvnw ]; then MVN="./mvnw"; else MVN="mvn"; fi
+    MVN_FLAGS="-B -q -ntp"
+    run_mvn() { # roda o Maven em Codigo/Back; só mostra a saída se falhar
+      local out
+      out=$(mktemp)
+      if (cd Codigo/Back && $MVN $MVN_FLAGS "$@") >"$out" 2>&1; then
+        rm -f "$out"
+      else
+        grep -v '^WARNING:' "$out" >&2 || true
+        rm -f "$out"
+        return 1
+      fi
+    }
+    # Regex (do `-DspotlessFiles`) casando os caminhos absolutos dos arquivos informados.
+    spotless_regex() { echo "$1" | sed -e '/^$/d' -e 's|\.|\\.|g' -e 's|^|.*/|' | paste -sd, -; }
+
+    split_files "$JAVA_FILES"
+    echo "pre-commit: Spotless (back)..."
+    if [ -n "$FULL" ]; then
+      run_mvn spotless:apply "-DspotlessFiles=$(spotless_regex "$FULL")"
+      echo "$FULL" | xargs git add
+    fi
+    if [ -n "$PARTIAL" ]; then
+      if ! run_mvn spotless:check "-DspotlessFiles=$(spotless_regex "$PARTIAL")"; then
+        echo "pre-commit: Spotless falhou em arquivo com staging parcial (não corrigi para não stagear" >&2
+        echo "            hunks que você deixou de fora). Rode 'mvn spotless:apply' em Codigo/Back e refaça o add." >&2
+        exit 1
+      fi
+    fi
+
+    # Testes relacionados: para cada classe alterada, os `<Classe>*Test.java` existentes. Testes com
+    # Testcontainers ficam de fora (sobem MySQL em Docker: lentos; rodam no CI).
+    TESTS=""
+    if [ -z "${SKIP_HOOK_TESTS:-}" ]; then
+      for f in $JAVA_FILES; do
+        base=$(basename "$f" .java)
+        base=${base%Test}
+        for t in $(find Codigo/Back/src/test -name "${base}*Test.java" 2>/dev/null); do
+          grep -q 'Testcontainers' "$t" && continue
+          TESTS="$TESTS$(basename "$t" .java)"$'\n'
+        done
+      done
+      TESTS=$(echo "$TESTS" | sed '/^$/d' | sort -u | paste -sd, -)
+    fi
+    if [ -n "$TESTS" ]; then
+      echo "pre-commit: compilação e testes afetados (back): $TESTS"
+      run_mvn test "-Dtest=$TESTS" -Dsurefire.failIfNoSpecifiedTests=false
+    else
+      echo "pre-commit: compilação (back)..."
+      run_mvn test-compile
+    fi
+  fi
+fi
