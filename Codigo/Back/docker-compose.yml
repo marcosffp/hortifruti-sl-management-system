@@ -1,0 +1,72 @@
+services:
+  mysql:
+    image: mysql:9.7.4.1 # a mesma imagem dos testes (BancoMysql.IMAGEM)
+    container_name: hortifruti-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LOCAL_MYSQLPASSWORD}
+      MYSQL_DATABASE: ${LOCAL_MYSQLDATABASE}
+    # Só a própria máquina acessa o MySQL (a aplicação local usa localhost). Sem o `127.0.0.1` o Docker
+    # publicaria a porta em todas as interfaces, expondo o banco (com a senha de root do .env) à rede local.
+    ports:
+      - "127.0.0.1:${LOCAL_MYSQLPORT:-3306}:3306"
+    volumes:
+      - hortifruti_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${LOCAL_MYSQLPASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hortifruti-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # O perfil do contêiner é `local` (o `ENV` do Dockerfile é `prod`, que exige segredos reais e outro banco).
+      # O `application-local.properties` lê LOCAL_MYSQLHOST/LOCAL_MYSQLPORT; o banco, o usuário e a senha
+      # (LOCAL_MYSQLDATABASE/USER/PASSWORD) vêm do .env. Dentro da rede do Compose o MySQL é acessado pelo
+      # nome do serviço, não por localhost.
+      SPRING_PROFILES_ACTIVE: local
+      LOCAL_MYSQLHOST: mysql
+      LOCAL_MYSQLPORT: 3306
+    # Só a própria máquina acessa o backend do Compose (o front local usa localhost:8080).
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # Endurecimento: sem root, sem novas capabilities, sistema de arquivos raiz somente leitura. O que a
+    # aplicação grava fica em /app/temp (volume) e /tmp (tmpfs: Tomcat e JVM).
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - hortifruti_backend_temp:/app/temp
+    # Sem curl/wget na imagem: o teste usa só o bash (/dev/tcp) e consulta o mesmo /actuator/health da Railway.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/$${PORT:-8080} &&
+          printf 'GET /actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3 &&
+          grep -q '"status":"UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+
+volumes:
+  hortifruti_mysql_data:
+  hortifruti_backend_temp:

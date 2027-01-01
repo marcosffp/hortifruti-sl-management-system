@@ -1,0 +1,50 @@
+# Ignorar arquivos e diretórios desnecessários para o build
+target/
+.idea/
+*.iml
+*.ipr
+*.iws
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Ignorar arquivos de configuração de IDEs
+.vscode/
+*.class
+*.project
+*.classpath
+*.factorypath
+*.settings/
+
+# Ignorar arquivos sensíveis
+.env
+tokens/
+credentials/
+src/main/resources/cert/
+*.pfx
+*.pem
+*.crt
+*.key
+
+# Ignorar arquivos de build e cache
+build/
+dist/
+out/
+node_modules/
+
+# Ignorar o diretório temp
+temp/
+
+# Nada disto é usado pelo build nem pela execução (o contexto é só Codigo/Back):
+# repositório, documentação, CI e arquivos de desenvolvimento local.
+.git
+.github/
+docs/
+bin/
+/*.md
+.env.*
+docker-compose.yml
+Dockerfile
+.dockerignore
+scripts/

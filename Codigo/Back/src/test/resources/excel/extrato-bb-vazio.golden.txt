@@ -1,0 +1,21 @@
+abas=1
+aba[0] nome=Extrato
+  primeiraLinha=0 ultimaLinha=1 linhasFisicas=2
+  mescladas=[A1:G1]
+  larguras=0=2560 1=2304 2=2304 3=4096 4=10752 5=4096 6=4096
+  linha 0
+    A1 STRING "EXTRATO CONTA CORRENTE - BANCO DO BRASIL" | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    B1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    C1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    D1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    E1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    F1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    G1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+  linha 1
+    A2 STRING "DATA" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    B2 STRING "AG.ORIGEM" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    C2 STRING "LOTE" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    D2 STRING "DOCUMENTO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    E2 STRING "HISTÓRICO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    F2 STRING "VALOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    G2 STRING "SALDO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General

@@ -1,0 +1,45 @@
+abas=1
+aba[0] nome=Extrato
+  primeiraLinha=0 ultimaLinha=7 linhasFisicas=8
+  mescladas=[A1:D1]
+  larguras=0=3072 1=3584 2=10752 3=6144
+  linha 0
+    A1 STRING "EXTRATO CONTA CORRENTE" | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    B1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    C1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    D1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+  linha 1
+    A2 STRING "DATA" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    B2 STRING "DOCUMENTO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    C2 STRING "HISTÓRICO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    D2 STRING "VALOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+  linha 2
+    A3 STRING "01/12/2026" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B3 STRING "" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C3 STRING "SALDO ANTERIOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D3 NUMERIC 500.0 | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 3
+    A4 STRING "02/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B4 STRING "DOC-1" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C4 STRING "Pix recebido — João" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D4 NUMERIC 1200.46 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 4
+    A5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C5 STRING "complemento do pix" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D5 BLANK | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 5
+    A6 STRING "03/12/2026" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B6 STRING "DOC-2" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C6 STRING "Tarifa" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D6 NUMERIC -15.9 | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 6
+    A7 STRING "03/12/2026" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B7 STRING "" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C7 STRING "SALDO DO DIA" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D7 NUMERIC 0.0 | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 7
+    A8 STRING "31/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B8 STRING "DOC-3" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C8 STRING "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D8 NUMERIC 0.0 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"

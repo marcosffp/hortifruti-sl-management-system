@@ -1,0 +1,69 @@
+abas=1
+aba[0] nome=Extrato
+  primeiraLinha=0 ultimaLinha=7 linhasFisicas=8
+  mescladas=[A1:G1]
+  larguras=0=2560 1=2304 2=2304 3=4096 4=10752 5=4096 6=4096
+  linha 0
+    A1 STRING "EXTRATO CONTA CORRENTE - BANCO DO BRASIL" | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    B1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    C1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    D1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    E1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    F1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    G1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+  linha 1
+    A2 STRING "DATA" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    B2 STRING "AG.ORIGEM" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    C2 STRING "LOTE" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    D2 STRING "DOCUMENTO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    E2 STRING "HISTÓRICO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    F2 STRING "VALOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    G2 STRING "SALDO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+  linha 2
+    A3 STRING "01/12/2026" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B3 STRING "1234" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C3 STRING "5678" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D3 STRING "99999" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E3 STRING "SALDO ANTERIOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F3 BLANK | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G3 NUMERIC 1000.0 | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 3
+    A4 STRING "02/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B4 STRING "0001" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C4 STRING "0002" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D4 STRING "123" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E4 STRING "Depósito em conta" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F4 NUMERIC 250.56 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G4 NUMERIC 1250.56 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 4
+    A5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D5 STRING "" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E5 STRING "complemento do lançamento acima" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F5 BLANK | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G5 BLANK | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 5
+    A6 STRING "03/12/2026" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B6 STRING "0001" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C6 STRING "0003" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D6 STRING "124" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E6 STRING "Pagamento boleto — ação" | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F6 NUMERIC -1500.1 | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G6 NUMERIC -249.54 | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 6
+    A7 STRING "31/12/2026" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B7 STRING "" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C7 STRING "" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D7 STRING "" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E7 STRING "SALDO DO DIA" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F7 BLANK | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G7 NUMERIC -249.54 | fonte[negrito=true pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+  linha 7
+    A8 STRING "31/12/2026" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    B8 STRING "0001" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    C8 STRING "0004" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    D8 STRING "125" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    E8 STRING "TOTAL EM DÉBITO" | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato=General
+    F8 NUMERIC -0.01 | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"
+    G8 NUMERIC 0.0 | fonte[negrito=true pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=LEFT/BOTTOM | formato="R$ "#,##0.00" C";"R$ "#,##0.00" D"

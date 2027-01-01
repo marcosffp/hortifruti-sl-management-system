@@ -1,0 +1,288 @@
+bancosMtls.bbExtrato	GET /v2/conta-corrente/agencia/1234/conta/5678?gw-dev-app-key=KEY&numeroPaginaSolicitacao=1&quantidadeRegistroPaginaSolicitacao=120&dataInicioSolicitacao=01052025&dataFimSolicitacao=31052025 | ct=application/json | accept=text/plain, application/json, application/yaml, application/*+json, */* | ua=Apache-HttpClient/5.7 (Java/*) | auth=Bearer | client_id=null | mci=MCI | corpo=
+bancosMtls.bbToken	POST /oauth/token | ct=application/x-www-form-urlencoded | accept=text/plain, application/json, application/yaml, application/*+json, */* | ua=Apache-HttpClient/5.7 (Java/*) | auth=Basic | client_id=null | mci=null | corpo=grant_type=client_credentials&scope=extrato-info
+bancosMtls.billetDelete	DELETE /boletos/1 | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo=
+bancosMtls.billetGet	GET /boletos/1 | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo=
+bancosMtls.billetGetWithResponse	GET /boletos?x=1 | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo=
+bancosMtls.billetPost	POST /boletos | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo={"seuNumero":"1"}
+bancosMtls.billetPostCancel	POST /boletos/1/baixar | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo={"a":"b"}
+bancosMtls.billetPut	PUT /boletos/1 | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=null | mci=null | corpo={"x":"y"}
+bancosMtls.sicoobExtrato	GET /conta-corrente/v4/extrato/5/2025?numeroContaCorrente=123&diaInicial=1&diaFinal=15 | ct=application/json | accept=application/json | ua=Hortifruti-SL/1.0 | auth=Bearer | client_id=cid | mci=null | corpo=
+bancosMtls.sicoobToken	POST /token | ct=application/x-www-form-urlencoded | accept=application/json | ua=Hortifruti-SL/1.0 | auth=null | client_id=null | mci=null | corpo=grant_type=client_credentials&client_id=cid&scope=cobranca_boletos_consultar
+bbExtrato.CONEXAO_RECUSADA	BBApiException: Erro inesperado ao consultar o extrato na API do BB. | cliente=1 servidor=0 invalidate=0
+bbExtrato.HTTP_401	BBApiException: Falha ao consultar o extrato na API do BB. | cliente=2 servidor=2 invalidate=1
+bbExtrato.HTTP_403	BBApiException: Falha ao consultar o extrato na API do BB. | cliente=1 servidor=1 invalidate=0
+bbExtrato.HTTP_404	BBApiException: Não foi possível localizar lançamentos para a conta configurada. | cliente=1 servidor=1 invalidate=0
+bbExtrato.HTTP_429	BBApiException: Falha ao consultar o extrato na API do BB. | cliente=1 servidor=2 invalidate=0
+bbExtrato.HTTP_500	BBApiException: Falha ao consultar o extrato na API do BB. | cliente=1 servidor=1 invalidate=0
+bbExtrato.HTTP_503	BBApiException: Falha ao consultar o extrato na API do BB. | cliente=1 servidor=2 invalidate=0
+bbExtrato.JSON_INVALIDO_200	BBApiException: Erro inesperado ao consultar o extrato na API do BB. | cliente=1 servidor=1 invalidate=0
+bbExtrato.READ_TIMEOUT	BBApiException: Erro inesperado ao consultar o extrato na API do BB. | cliente=1 servidor=1 invalidate=0
+bbExtrato.SEM_CONTEUDO_204	BBApiException: Resposta vazia da API de Extratos do BB. | cliente=1 servidor=1 invalidate=0
+bbExtrato.VAZIO_200	BBApiException: Resposta vazia da API de Extratos do BB. | cliente=1 servidor=1 invalidate=0
+bbToken.CONEXAO_RECUSADA	BBApiException: Erro inesperado ao autenticar com a API do BB. | cliente=1 servidor=0
+bbToken.HTTP_401	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=1
+bbToken.HTTP_403	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=1
+bbToken.HTTP_404	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=1
+bbToken.HTTP_429	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=2
+bbToken.HTTP_500	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=1
+bbToken.HTTP_503	BBApiException: Falha ao autenticar com a API do BB. | cliente=1 servidor=2
+bbToken.JSON_INVALIDO_200	BBApiException: Erro ao interpretar resposta de token da API do BB. [StreamReadException] | cliente=1 servidor=1
+bbToken.READ_TIMEOUT	BBApiException: Erro inesperado ao autenticar com a API do BB. | cliente=1 servidor=1
+bbToken.SEM_CONTEUDO_204	BBApiException: Resposta de token vazia da API do BB. | cliente=1 servidor=1
+bbToken.VAZIO_200	BBApiException: Resposta de token vazia da API do BB. | cliente=1 servidor=1
+billetDelete.CONEXAO_RECUSADA	BilletException: Erro inesperado ao realizar requisição DELETE. [ResourceAccessException>HttpHostConnectException] | cliente=1 servidor=0 invalidate=0
+billetDelete.HTTP_401	BilletException: Erro DELETE após renovação de token. Detalhe: erro simulado [Unauthorized] | cliente=2 servidor=2 invalidate=1
+billetDelete.HTTP_403	BilletException: Erro ao realizar requisição DELETE ao Sicoob. Detalhe: erro simulado [Forbidden] | cliente=1 servidor=1 invalidate=0
+billetDelete.HTTP_404	BilletException: Erro ao realizar requisição DELETE ao Sicoob. Detalhe: erro simulado [NotFound] | cliente=1 servidor=1 invalidate=0
+billetDelete.HTTP_429	BilletException: Erro ao realizar requisição DELETE ao Sicoob. Detalhe: erro simulado [TooManyRequests] | cliente=1 servidor=2 invalidate=0
+billetDelete.HTTP_500	BilletException: Erro ao realizar requisição DELETE ao Sicoob. Detalhe: erro simulado [InternalServerError] | cliente=1 servidor=1 invalidate=0
+billetDelete.HTTP_503	BilletException: Erro ao realizar requisição DELETE ao Sicoob. Detalhe: erro simulado [ServiceUnavailable] | cliente=1 servidor=2 invalidate=0
+billetDelete.JSON_INVALIDO_200	OK: ResponseEntity[200 OK, body={nao e json] | cliente=1 servidor=1 invalidate=0
+billetDelete.READ_TIMEOUT	BilletException: Erro inesperado ao realizar requisição DELETE. [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1 invalidate=0
+billetDelete.SEM_CONTEUDO_204	OK: ResponseEntity[204 NO_CONTENT, body=null] | cliente=1 servidor=1 invalidate=0
+billetDelete.VAZIO_200	OK: ResponseEntity[200 OK, body=null] | cliente=1 servidor=1 invalidate=0
+billetGet.CONEXAO_RECUSADA	BilletException: Erro inesperado ao realizar requisição GET. [ResourceAccessException>HttpHostConnectException] | cliente=1 servidor=0 invalidate=0
+billetGet.HTTP_401	BilletException: Erro GET após renovação de token. Detalhe: erro simulado [Unauthorized] | cliente=2 servidor=2 invalidate=1
+billetGet.HTTP_403	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: erro simulado [Forbidden] | cliente=1 servidor=1 invalidate=0
+billetGet.HTTP_404	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: erro simulado [NotFound] | cliente=1 servidor=1 invalidate=0
+billetGet.HTTP_429	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: erro simulado [TooManyRequests] | cliente=1 servidor=2 invalidate=0
+billetGet.HTTP_500	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: erro simulado [InternalServerError] | cliente=1 servidor=1 invalidate=0
+billetGet.HTTP_503	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: erro simulado [ServiceUnavailable] | cliente=1 servidor=2 invalidate=0
+billetGet.JSON_INVALIDO_200	BilletException: Erro inesperado ao realizar requisição GET. [StreamReadException] | cliente=1 servidor=1 invalidate=0
+billetGet.READ_TIMEOUT	BilletException: Erro inesperado ao realizar requisição GET. [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1 invalidate=0
+billetGet.SEM_CONTEUDO_204	BilletException: Erro inesperado ao realizar requisição GET. [BilletException] | cliente=1 servidor=1 invalidate=0
+billetGet.SEM_CORPO_500	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: 500 Internal Server Error: [no body] [InternalServerError] | cliente=1 servidor=1 invalidate=0
+billetGet.SEM_CORPO_503	BilletException: Erro ao realizar requisição GET ao Sicoob. Detalhe: 503 Service Unavailable: [no body] [ServiceUnavailable] | cliente=1 servidor=2 invalidate=0
+billetGet.VAZIO_200	BilletException: Erro inesperado ao realizar requisição GET. [BilletException] | cliente=1 servidor=1 invalidate=0
+billetPost.CONEXAO_RECUSADA	BilletException: Erro inesperado ao realizar requisição POST. [ResourceAccessException>HttpHostConnectException] | cliente=1 servidor=0 invalidate=0
+billetPost.HTTP_401	BilletException: Erro POST após renovação de token. Detalhe: erro simulado [Unauthorized] | cliente=2 servidor=2 invalidate=1
+billetPost.HTTP_403	BilletException: Erro ao realizar requisição POST ao Sicoob. Detalhe: erro simulado [Forbidden] | cliente=1 servidor=1 invalidate=0
+billetPost.HTTP_404	BilletException: Erro ao realizar requisição POST ao Sicoob. Detalhe: erro simulado [NotFound] | cliente=1 servidor=1 invalidate=0
+billetPost.HTTP_429	BilletException: Erro ao realizar requisição POST ao Sicoob. Detalhe: erro simulado [TooManyRequests] | cliente=1 servidor=1 invalidate=0
+billetPost.HTTP_500	BilletException: Erro ao realizar requisição POST ao Sicoob. Detalhe: erro simulado [InternalServerError] | cliente=1 servidor=1 invalidate=0
+billetPost.HTTP_503	BilletException: Erro ao realizar requisição POST ao Sicoob. Detalhe: erro simulado [ServiceUnavailable] | cliente=1 servidor=1 invalidate=0
+billetPost.JSON_INVALIDO_200	BilletException: Erro inesperado ao realizar requisição POST. [StreamReadException] | cliente=1 servidor=1 invalidate=0
+billetPost.READ_TIMEOUT	BilletException: Erro inesperado ao realizar requisição POST. [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1 invalidate=0
+billetPost.SEM_CONTEUDO_204	BilletException: Erro inesperado ao realizar requisição POST. [BilletException] | cliente=1 servidor=1 invalidate=0
+billetPost.VAZIO_200	BilletException: Erro inesperado ao realizar requisição POST. [BilletException] | cliente=1 servidor=1 invalidate=0
+distance.CONEXAO_RECUSADA	ResourceAccessException: I/O error on GET request for "https://maps.googleapis.com/maps/api/distancematrix/json": Connection refused (connect failed) [ConnectException] | cliente=1 servidor=0
+distance.HTTP_401	Unauthorized: 401 Unauthorized: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.HTTP_403	Forbidden: 403 Forbidden: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.HTTP_404	NotFound: 404 Not Found: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.HTTP_429	TooManyRequests: 429 : "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.HTTP_500	InternalServerError: 500 Internal Server Error: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.HTTP_503	ServiceUnavailable: 503 Service Unavailable: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+distance.JSON_INVALIDO_200	DistanceException: Erro ao analisar a resposta da API de distância: Unexpected character ('n' (code 110)): was expecting double-quote to start property name\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] | cliente=1 servidor=1
+distance.READ_TIMEOUT	ResourceAccessException: I/O error on GET request for "https://maps.googleapis.com/maps/api/distancematrix/json": Read timed out [SocketTimeoutException] | cliente=1 servidor=1
+distance.SEM_CONTEUDO_204	DistanceException: Erro ao analisar a resposta da API de distância: argument "content" is null | cliente=1 servidor=1
+distance.STATUS_INVALID_REQUEST	DistanceException: Erro ao analisar a resposta da API de distância: campo rows[0].elements[0].distance.text ausente ou não é texto | cliente=1 servidor=1
+distance.STATUS_NOT_FOUND	DistanceException: Erro ao analisar a resposta da API de distância: campo rows[0].elements[0].distance.text ausente ou não é texto | cliente=1 servidor=1
+distance.STATUS_OVER_QUERY_LIMIT	DistanceException: Erro ao analisar a resposta da API de distância: campo rows[0].elements[0].distance.text ausente ou não é texto | cliente=1 servidor=1
+distance.STATUS_REQUEST_DENIED	DistanceException: Erro ao analisar a resposta da API de distância: campo rows[0].elements[0].distance.text ausente ou não é texto | cliente=1 servidor=1
+distance.VAZIO_200	DistanceException: Erro ao analisar a resposta da API de distância: argument "content" is null | cliente=1 servidor=1
+focusDelete.ALREADY_PROCESSED	InvoiceAlreadyCancelledException: NF-e com referência ref1 já estava cancelada: Nota já cancelada [UnprocessableContent] | cliente=1 servidor=1
+focusDelete.CONEXAO_RECUSADA	InvoiceException: Erro ao cancelar a NF-e com referência: ref1 [ResourceAccessException>ConnectException] | cliente=2 servidor=0
+focusDelete.CORPO_TEXTO	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro cru do servidor [InternalServerError] | cliente=1 servidor=1
+focusDelete.CORPO_VAZIO	InvoiceException: Erro ao cancelar a NF-e com referência ref1: 500 Internal Server Error: [no body] [InternalServerError] | cliente=1 servidor=1
+focusDelete.HTTP_400	InvoiceException: Erro ao cancelar a NF-e com referência ref1: Parametro invalido [BadRequest] | cliente=1 servidor=1
+focusDelete.HTTP_401	InvoiceException: Erro ao cancelar a NF-e com referência ref1: 401 Unauthorized: [no body] [Unauthorized] | cliente=1 servidor=1
+focusDelete.HTTP_403	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro simulado [Forbidden] | cliente=1 servidor=1
+focusDelete.HTTP_404	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro simulado [NotFound] | cliente=1 servidor=1
+focusDelete.HTTP_429	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro simulado [TooManyRequests] | cliente=1 servidor=1
+focusDelete.HTTP_500	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro simulado [InternalServerError] | cliente=1 servidor=1
+focusDelete.HTTP_503	InvoiceException: Erro ao cancelar a NF-e com referência ref1: erro simulado [ServiceUnavailable] | cliente=1 servidor=1
+focusDelete.JSON_INVALIDO_200	OK: {nao e json | cliente=1 servidor=1
+focusDelete.MENSAGEM_JSON	InvoiceException: Erro ao cancelar a NF-e com referência ref1: Prazo excedido [UnprocessableContent] | cliente=1 servidor=1
+focusDelete.READ_TIMEOUT	InvoiceException: Erro ao cancelar a NF-e com referência: ref1 [ResourceAccessException>SocketTimeoutException] | cliente=2 servidor=2
+focusDelete.SEM_CONTEUDO_204	OK: null | cliente=1 servidor=1
+focusDelete.VAZIO_200	OK: null | cliente=1 servidor=1
+focusDownload.ACCEPT_ANY	*/*, */*
+focusDownload.ACCEPT_PDF	application/pdf, */*
+focusDownload.ACCEPT_XML	application/xml, */*
+focusDownload.CONEXAO_RECUSADA	ResourceAccessException: I/O error on GET request for "https://focus.test/arquivos/nf.xml": Connection refused (connect failed) [ConnectException] | cliente=1 servidor=0
+focusDownload.HTTP_400	BadRequest: 400 Bad Request: "{"codigo":"requisicao_invalida","mensagem":"Parametro invalido"}" | cliente=1 servidor=1
+focusDownload.HTTP_401	Unauthorized: 401 Unauthorized: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.HTTP_403	Forbidden: 403 Forbidden: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.HTTP_404	NotFound: 404 Not Found: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.HTTP_429	TooManyRequests: 429 : "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.HTTP_500	InternalServerError: 500 Internal Server Error: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.HTTP_503	ServiceUnavailable: 503 Service Unavailable: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+focusDownload.JSON_INVALIDO_200	OK: byte[11] | cliente=1 servidor=1
+focusDownload.READ_TIMEOUT	ResourceAccessException: I/O error on GET request for "https://focus.test/arquivos/nf.xml": Read timed out [SocketTimeoutException] | cliente=1 servidor=1
+focusDownload.SEM_CONTEUDO_204	OK: null | cliente=1 servidor=1
+focusDownload.VAZIO_200	OK: null | cliente=1 servidor=1
+focusGet.CONEXAO_RECUSADA	InvoiceException: Erro ao consultar a NFe com referência: ref1 [ResourceAccessException>ConnectException] | cliente=2 servidor=0
+focusGet.HTTP_400	InvoiceException: Erro ao consultar a NFe com referência: ref1 [BadRequest] | cliente=1 servidor=1
+focusGet.HTTP_401	InvoiceException: Erro ao consultar a NFe com referência: ref1 [Unauthorized] | cliente=1 servidor=1
+focusGet.HTTP_403	InvoiceException: Erro ao consultar a NFe com referência: ref1 [Forbidden] | cliente=1 servidor=1
+focusGet.HTTP_404	InvoiceException: Erro ao consultar a NFe com referência: ref1 [NotFound] | cliente=1 servidor=1
+focusGet.HTTP_429	InvoiceException: Erro ao consultar a NFe com referência: ref1 [TooManyRequests] | cliente=1 servidor=1
+focusGet.HTTP_500	InvoiceException: Erro ao consultar a NFe com referência: ref1 [InternalServerError] | cliente=1 servidor=1
+focusGet.HTTP_503	InvoiceException: Erro ao consultar a NFe com referência: ref1 [ServiceUnavailable] | cliente=1 servidor=1
+focusGet.JSON_INVALIDO_200	OK: {nao e json | cliente=1 servidor=1
+focusGet.READ_TIMEOUT	InvoiceException: Erro ao consultar a NFe com referência: ref1 [ResourceAccessException>SocketTimeoutException] | cliente=2 servidor=2
+focusGet.SEM_CONTEUDO_204	OK: null | cliente=1 servidor=1
+focusGet.VAZIO_200	OK: null | cliente=1 servidor=1
+focusHeaders.DELETE	DELETE /v2/nfe/ref1 | ct=application/json | accept=text/plain, application/json, application/yaml, application/*+json, */*
+focusHeaders.DOWNLOAD	GET /arquivos/nf.xml | ct=null | accept=application/xml, */*
+focusHeaders.GET	GET /v2/nfe/ref1?completa=0 | ct=application/json | accept=text/plain, application/json, application/yaml, application/*+json, */*
+focusHeaders.POST	POST /v2/nfe?ref=ref1 | ct=application/json | accept=text/plain, application/json, application/yaml, application/*+json, */*
+focusPost.CONEXAO_RECUSADA	InvoiceException: Erro ao comunicar com a Focus NFe: I/O error on POST request for "https://focus.test/v2/nfe": Connection refused (connect failed) [ResourceAccessException>ConnectException] | cliente=1 servidor=0
+focusPost.HTTP_400	InvoiceException: Erro ao comunicar com a Focus NFe: 400 Bad Request: "{"codigo":"requisicao_invalida","mensagem":"Parametro invalido"}" [BadRequest] | cliente=1 servidor=1
+focusPost.HTTP_401	InvoiceException: Erro ao comunicar com a Focus NFe: 401 Unauthorized: [no body] [Unauthorized] | cliente=1 servidor=1
+focusPost.HTTP_403	InvoiceException: Erro ao comunicar com a Focus NFe: 403 Forbidden: "{"mensagem":"erro simulado"}" [Forbidden] | cliente=1 servidor=1
+focusPost.HTTP_404	InvoiceException: Erro ao comunicar com a Focus NFe: 404 Not Found: "{"mensagem":"erro simulado"}" [NotFound] | cliente=1 servidor=1
+focusPost.HTTP_429	InvoiceException: Erro ao comunicar com a Focus NFe: 429 : "{"mensagem":"erro simulado"}" [TooManyRequests] | cliente=1 servidor=1
+focusPost.HTTP_500	InvoiceException: Erro ao comunicar com a Focus NFe: 500 Internal Server Error: "{"mensagem":"erro simulado"}" [InternalServerError] | cliente=1 servidor=1
+focusPost.HTTP_503	InvoiceException: Erro ao comunicar com a Focus NFe: 503 Service Unavailable: "{"mensagem":"erro simulado"}" [ServiceUnavailable] | cliente=1 servidor=1
+focusPost.JSON_INVALIDO_200	OK: {nao e json | cliente=1 servidor=1
+focusPost.READ_TIMEOUT	InvoiceException: Erro ao comunicar com a Focus NFe: I/O error on POST request for "https://focus.test/v2/nfe": Read timed out [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1
+focusPost.SEM_CONTEUDO_204	OK: null | cliente=1 servidor=1
+focusPost.VAZIO_200	OK: null | cliente=1 servidor=1
+gemini.CONEXAO_RECUSADA	GeminiCallException: I/O error on POST request for "https://generativelanguage.googleapis.com/v1beta/models/gemini-teste:generateContent": Connection refused (connect failed) [ResourceAccessException>ConnectException] | cliente=1 servidor=0
+gemini.HTTP_401	GeminiCallException: 401 Unauthorized: [no body] [Unauthorized] | cliente=1 servidor=1
+gemini.HTTP_403	GeminiCallException: 403 Forbidden: "{"mensagem":"erro simulado"}" [Forbidden] | cliente=1 servidor=1
+gemini.HTTP_404	GeminiCallException: 404 Not Found: "{"mensagem":"erro simulado"}" [NotFound] | cliente=1 servidor=1
+gemini.HTTP_429	GeminiCallException: 429 : "{"mensagem":"erro simulado"}" [TooManyRequests] | cliente=1 servidor=1
+gemini.HTTP_500	GeminiCallException: 500 Internal Server Error: "{"mensagem":"erro simulado"}" [InternalServerError] | cliente=1 servidor=1
+gemini.HTTP_503	GeminiUnavailableException: 503 Service Unavailable: "{"mensagem":"erro simulado"}" [ServiceUnavailable] | cliente=1 servidor=1
+gemini.JSON_INVALIDO_200	OK: {nao e json | cliente=1 servidor=1
+gemini.READ_TIMEOUT	GeminiCallException: I/O error on POST request for "https://generativelanguage.googleapis.com/v1beta/models/gemini-teste:generateContent": Read timed out [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1
+gemini.SEM_CONTEUDO_204	OK: null | cliente=1 servidor=1
+gemini.VAZIO_200	OK: null | cliente=1 servidor=1
+mapsRedirect.osrm.301.MESMO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.301.METADATA	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.301.OUTRO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.302.MESMO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.302.METADATA	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.302.OUTRO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.307.MESMO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.307.METADATA	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.307.OUTRO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.308.MESMO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.308.METADATA	OK: [] | origem=1 externo=0
+mapsRedirect.osrm.308.OUTRO_HOST	OK: [] | origem=1 externo=0
+mapsRedirect.placesAuto.301.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.301.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.301.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.302.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.302.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.302.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.307.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.307.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.307.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.308.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.308.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesAuto.308.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.301.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.301.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.301.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.302.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.302.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.302.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.307.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.307.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.307.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.308.MESMO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.308.METADATA	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mapsRedirect.placesDet.308.OUTRO_HOST	MapsProviderException: Não foi possível consultar endereços agora. | origem=1 externo=0
+mtlsRetryAfter.DELETE.503	200 | servidor=2
+mtlsRetryAfter.GET.429	200 | servidor=2
+mtlsRetryAfter.GET.503	200 | servidor=2
+mtlsRetryAfter.POST.429	200 | servidor=2
+mtlsRetryAfter.POST.503	200 | servidor=2
+openWeather.CONEXAO_RECUSADA	WeatherApiException: Falha ao buscar dados do clima: I/O error on GET request for "https://weather.test/forecast": Connection refused (connect failed) [ResourceAccessException>ConnectException] | cliente=1 servidor=0
+openWeather.HTTP_401	WeatherApiException: Falha ao buscar dados do clima: 401 Unauthorized: "{"mensagem":"erro simulado"}" [Unauthorized] | cliente=1 servidor=1
+openWeather.HTTP_403	WeatherApiException: Falha ao buscar dados do clima: 403 Forbidden: "{"mensagem":"erro simulado"}" [Forbidden] | cliente=1 servidor=1
+openWeather.HTTP_404	WeatherApiException: Falha ao buscar dados do clima: 404 Not Found: "{"mensagem":"erro simulado"}" [NotFound] | cliente=1 servidor=1
+openWeather.HTTP_429	WeatherApiException: Falha ao buscar dados do clima: 429 : "{"mensagem":"erro simulado"}" [TooManyRequests] | cliente=1 servidor=1
+openWeather.HTTP_500	WeatherApiException: Falha ao buscar dados do clima: 500 Internal Server Error: "{"mensagem":"erro simulado"}" [InternalServerError] | cliente=1 servidor=1
+openWeather.HTTP_503	WeatherApiException: Falha ao buscar dados do clima: 503 Service Unavailable: "{"mensagem":"erro simulado"}" [ServiceUnavailable] | cliente=1 servidor=1
+openWeather.JSON_INVALIDO_200	WeatherApiException: Falha ao buscar dados do clima: Error while extracting response for type [java.util.Map<?, ?>] and content type [application/json] [RestClientException>HttpMessageNotReadableException>StreamReadException] | cliente=1 servidor=1
+openWeather.READ_TIMEOUT	WeatherApiException: Falha ao buscar dados do clima: I/O error on GET request for "https://weather.test/forecast": Read timed out [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1
+openWeather.SEM_CONTEUDO_204	WeatherApiException: Resposta nula da API OpenWeather | cliente=1 servidor=1
+openWeather.TEXTO_HTML	WeatherApiException: Falha ao buscar dados do clima: Could not extract response: no suitable HttpMessageConverter found for response type [interface java.util.Map] and content type [text/html] [UnknownContentTypeException] | cliente=1 servidor=1
+openWeather.VAZIO_200	WeatherApiException: Resposta nula da API OpenWeather | cliente=1 servidor=1
+osrm.CODE_InvalidQuery	OK: [] | cliente=1 servidor=1
+osrm.CODE_NoRoute	OK: [] | cliente=1 servidor=1
+osrm.CODE_NoSegment	OK: [] | cliente=1 servidor=1
+osrm.CODE_TooBig	OK: [] | cliente=1 servidor=1
+osrm.CONEXAO_RECUSADA	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=0
+osrm.HTTP_401	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.HTTP_403	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.HTTP_404	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.HTTP_429	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.HTTP_500	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.HTTP_503	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.JSON_INVALIDO_200	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.READ_TIMEOUT	MapsProviderException: Não foi possível traçar a rota agora. | cliente=1 servidor=1
+osrm.SEM_CONTEUDO_204	OK: [] | cliente=1 servidor=1
+osrm.VAZIO_200	OK: [] | cliente=1 servidor=1
+placesAuto.CONEXAO_RECUSADA	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=0
+placesAuto.HTTP_401	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.HTTP_403	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.HTTP_404	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.HTTP_429	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.HTTP_500	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.HTTP_503	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.JSON_INVALIDO_200	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.READ_TIMEOUT	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.SEM_CONTEUDO_204	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.STATUS_INVALID_REQUEST	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.STATUS_OVER_QUERY_LIMIT	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.STATUS_REQUEST_DENIED	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.STATUS_UNKNOWN_ERROR	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesAuto.STATUS_ZERO_RESULTS	OK: [] | cliente=1 servidor=1
+placesAuto.VAZIO_200	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.CONEXAO_RECUSADA	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=0
+placesDet.HTTP_401	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.HTTP_403	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.HTTP_404	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.HTTP_429	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.HTTP_500	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.HTTP_503	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.JSON_INVALIDO_200	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.READ_TIMEOUT	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.SEM_CONTEUDO_204	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.STATUS_INVALID_REQUEST	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.STATUS_OVER_QUERY_LIMIT	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.STATUS_REQUEST_DENIED	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.STATUS_UNKNOWN_ERROR	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.STATUS_ZERO_RESULTS	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+placesDet.VAZIO_200	MapsProviderException: Não foi possível consultar endereços agora. | cliente=1 servidor=1
+sicoobExtrato.CONEXAO_RECUSADA	SicoobExtratoException: Erro de rede/TLS ao consultar o extrato do Sicoob. [ResourceAccessException>HttpHostConnectException] | cliente=1 servidor=0 invalidate=0
+sicoobExtrato.HTTP_401	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [Unauthorized] | cliente=2 servidor=2 invalidate=1
+sicoobExtrato.HTTP_403	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [Forbidden] | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.HTTP_404	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [NotFound] | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.HTTP_429	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [TooManyRequests] | cliente=1 servidor=2 invalidate=0
+sicoobExtrato.HTTP_500	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [InternalServerError] | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.HTTP_503	SicoobExtratoException: Falha ao consultar o extrato na API do Sicoob. [ServiceUnavailable] | cliente=1 servidor=2 invalidate=0
+sicoobExtrato.JSON_INVALIDO_200	SicoobExtratoException: Erro inesperado ao consultar o extrato do Sicoob. [StreamReadException] | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.READ_TIMEOUT	SicoobExtratoException: Erro de rede/TLS ao consultar o extrato do Sicoob. [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.SEM_CONTEUDO_204	SicoobExtratoException: Resposta vazia da API de Extrato do Sicoob. | cliente=1 servidor=1 invalidate=0
+sicoobExtrato.VAZIO_200	SicoobExtratoException: Resposta vazia da API de Extrato do Sicoob. | cliente=1 servidor=1 invalidate=0
+sicoobToken.CONEXAO_RECUSADA	BilletException: Erro de rede/TLS ao obter token de acesso ao Sicoob (HttpHostConnectException). [ResourceAccessException>HttpHostConnectException] | cliente=1 servidor=0
+sicoobToken.HTTP_401	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 401). Detalhe: erro simulado [Unauthorized] | cliente=1 servidor=1
+sicoobToken.HTTP_403	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 403). Detalhe: erro simulado [Forbidden] | cliente=1 servidor=1
+sicoobToken.HTTP_404	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 404). Detalhe: erro simulado [NotFound] | cliente=1 servidor=1
+sicoobToken.HTTP_429	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 429). Detalhe: erro simulado [TooManyRequests] | cliente=1 servidor=2
+sicoobToken.HTTP_500	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 500). Detalhe: erro simulado [InternalServerError] | cliente=1 servidor=1
+sicoobToken.HTTP_503	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 503). Detalhe: erro simulado [ServiceUnavailable] | cliente=1 servidor=2
+sicoobToken.JSON_INVALIDO_200	BilletException: Erro inesperado ao obter token de acesso ao Sicoob: StreamReadException [StreamReadException] | cliente=1 servidor=1
+sicoobToken.READ_TIMEOUT	BilletException: Erro de rede/TLS ao obter token de acesso ao Sicoob (SocketTimeoutException). [ResourceAccessException>SocketTimeoutException] | cliente=1 servidor=1
+sicoobToken.SEM_CONTEUDO_204	BilletException: Resposta de token vazia do servidor. | cliente=1 servidor=1
+sicoobToken.SEM_CORPO_500	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 500). Detalhe: resposta sem corpo. [InternalServerError] | cliente=1 servidor=1
+sicoobToken.SEM_CORPO_503	BilletException: Erro ao obter token de acesso ao Sicoob (HTTP 503). Detalhe: resposta sem corpo. [ServiceUnavailable] | cliente=1 servidor=2
+sicoobToken.VAZIO_200	BilletException: Resposta de token vazia do servidor. | cliente=1 servidor=1
+ultra.CONEXAO_RECUSADA	ResourceAccessException: I/O error on POST request for "https://api.ultramsg.test/instance1/messages/chat": Connection refused (connect failed) [ConnectException] | cliente=1 servidor=0
+ultra.ERRO_NO_CORPO_200	OK: Result[accepted=true, body={"error":"instancia sem credito"}] | cliente=1 servidor=1
+ultra.HTTP_401	Unauthorized: 401 Unauthorized: [no body] | cliente=1 servidor=1
+ultra.HTTP_403	Forbidden: 403 Forbidden: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+ultra.HTTP_404	NotFound: 404 Not Found: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+ultra.HTTP_429	TooManyRequests: 429 : "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+ultra.HTTP_500	InternalServerError: 500 Internal Server Error: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+ultra.HTTP_503	ServiceUnavailable: 503 Service Unavailable: "{"mensagem":"erro simulado"}" | cliente=1 servidor=1
+ultra.JSON_INVALIDO_200	OK: Result[accepted=true, body={nao e json] | cliente=1 servidor=1
+ultra.READ_TIMEOUT	ResourceAccessException: I/O error on POST request for "https://api.ultramsg.test/instance1/messages/chat": Read timed out [SocketTimeoutException] | cliente=1 servidor=1
+ultra.SEM_CONTEUDO_204	OK: Result[accepted=true, body=null] | cliente=1 servidor=1
+ultra.VAZIO_200	OK: Result[accepted=true, body=null] | cliente=1 servidor=1

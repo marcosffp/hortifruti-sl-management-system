@@ -1,0 +1,53 @@
+abas=1
+aba[0] nome=Relatório de Transações
+  primeiraLinha=0 ultimaLinha=7 linhasFisicas=8
+  mescladas=[]
+  larguras=0=auto 1=auto 2=auto 3=15360 4=3840
+  linha 0
+    A1 STRING "Data" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    B1 STRING "Banco" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    C1 STRING "Categoria" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    D1 STRING "Descrição" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    E1 STRING "R$ Valor" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+  linha 1
+    A2 STRING "01/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B2 STRING "BB" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C2 STRING "Categoria VENDAS_CARTAO" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D2 STRING "Venda balcão — açaí & café <1>" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E2 NUMERIC 1234.57 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 2
+    A3 STRING "02/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B3 STRING "Sicoob" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C3 STRING "Categoria IMPOSTOS" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D3 STRING "Pagamento fornecedor" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E3 NUMERIC 99999.99 | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 3
+    A4 STRING "03/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B4 STRING "-" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C4 STRING "Categoria VENDAS_CARTAO" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D4 STRING "Arredondamento negativo" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E4 NUMERIC 0.01 | fonte[negrito=false pt=11 cor=10] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 4
+    A5 STRING "04/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B5 STRING "-" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C5 STRING "Categoria IMPOSTOS" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D5 STRING "Valor zero" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E5 NUMERIC 0.0 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 5
+    A6 STRING "05/12/2026" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B6 STRING "Sicoob" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C6 STRING "Categoria VENDAS_CARTAO" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D6 STRING "Valor alto" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E6 NUMERIC 9999999.99 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 6
+    A7 STRING "15/01/2027" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B7 STRING "BB" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C7 STRING "Categoria IMPOSTOS" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D7 STRING "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E7 NUMERIC 10.1 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00
+  linha 7
+    A8 STRING "28/02/2027" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    B8 STRING "Sicoob" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    C8 STRING "Categoria VENDAS_CARTAO" | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    D8 BLANK | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=General
+    E8 NUMERIC 3.34 | fonte[negrito=false pt=11 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=CENTER/CENTER | formato=#,##0.00

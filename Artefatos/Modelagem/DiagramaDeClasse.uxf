@@ -1,0 +1,719 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>1900</x><y>20</y><w>236</w><h>170</h></coordinates><panel_attributes>User
+--
++ id: Long
+- username: String
+- password: String
+- position: String
+- role: Role
+- mustChangePassword: boolean
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>689</y><w>448</w><h>348</h></coordinates><panel_attributes>ExternalOperation
+--
++ id: Long
+- operationType: ExternalOperationType
+- status: ExternalOperationStatus
+- combinedScoreId: Long
+- externalRef: String
+- attempts: int
+- lastError: String
+- createdAt: LocalDateTime
+- updatedAt: LocalDateTime
+- finishedAt: LocalDateTime
+- resolvedBy: String
+- version: long
+--
++ start(ExternalOperationType type, Long combinedScoreId…)
++ markSucceeded(): void
++ markFailed(String reason): void
++ markUnknown(String reason): void
++ markExternalConfirmed(String reason): void
++ resolveManuallyAsNotExecuted(String user, String note)…)
+bg=#f6e0d6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>613</y><w>338</w><h>255</h></coordinates><panel_attributes>FreightConfig
+--
++ id: Long
+- kmPerLiterConsumption: BigDecimal
+- fuelPrice: BigDecimal
+- maintenanceCostPerKm: BigDecimal
+- tireCostPerKm: BigDecimal
+- depreciationCostPerKm: BigDecimal
+- insuranceCostPerKm: BigDecimal
+- baseSalary: BigDecimal
+- chargesPercentage: BigDecimal
+- monthlyHoursWorked: BigDecimal
+- administrativeCostsPercentage: BigDecimal
+- marginPercentage: BigDecimal
+- fixedFee: BigDecimal
+bg=#d9eee4</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1900</x><y>240</y><w>214</w><h>136</h></coordinates><panel_attributes>RefreshToken
+--
++ id: Long
+- tokenHash: String
+- userId: Long
+- expiresAt: LocalDateTime
+- revokedAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1900</x><y>883</y><w>258</w><h>187</h></coordinates><panel_attributes>LoginLockout
+--
++ id: Long
+- identifierType: IdentifierType
+- identifier: String
+- failedAttempts: int
+- lockoutLevel: int
+- lockedUntil: LocalDateTime
+- lastAttemptAt: LocalDateTime
+- lastEmailSentAt: LocalDateTime
+- updatedAt: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1900</x><y>1120</y><w>243</w><h>153</h></coordinates><panel_attributes>LoginAuditLog
+--
++ id: Long
+- username: String
+- ipAddress: String
+- userAgent: String
+- success: boolean
+- failureReason: FailureReason
+- createdAt: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>731</y><w>229</w><h>136</h></coordinates><panel_attributes>BilletFile
+--
++ id: Long
+- combinedScoreId: Long
+- objectKey: String
+- status: FileStatus
+- createdAt: LocalDateTime
+- cancelledAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>528</y><w>214</w><h>136</h></coordinates><panel_attributes>ProductBoxWeightHistory
+--
++ id: Long
+- fiscalProductId: Long
+- pesoAnterior: BigDecimal
+- pesoNovo: BigDecimal
+- origem: String
+- criadoEm: LocalDateTime
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>240</y><w>316</w><h>238</h></coordinates><panel_attributes>FiscalProduct
+--
++ id: Long
+- code: String
+- description: String
+- ncm: String
+- cfop: String
+- icms: String
+- unidadeComercial: String
+- unidadeTributavel: String
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+- pesoCaixaKg: BigDecimal
+- pesoCaixaKgAtualizadoEm: LocalDateTime
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>1646</y><w>222</w><h>204</h></coordinates><panel_attributes>PurchaseClientChangeLog
+--
++ id: Long
+- purchaseId: Long
+- previousClientId: Long
+- newClientId: Long
+- repricedItems: int
+- previousTotal: BigDecimal
+- newTotal: BigDecimal
+- changedByUserId: Long
+- changedByUsername: String
+- changedAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>20</y><w>214</w><h>187</h></coordinates><panel_attributes>InvoiceProduct
+--
++ id: Long
+- code: String
+- name: String
+- price: BigDecimal
+- unitType: String
+- quantity: BigDecimal
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+- purchase: Purchase
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>20</y><w>448</w><h>416</h></coordinates><panel_attributes>CombinedScore
+--
++ id: Long
+- clientId: Long
+- confirmedAt: LocalDate
+- dueDate: LocalDate
+- periodStart: LocalDateTime
+- periodEnd: LocalDateTime
+- totalValue: BigDecimal
+- status: Status
+- hasBillet: boolean
+- hasInvoice: boolean
+- ourNumberSicoob: String
+- yourNumber: String
+- invoiceRef: String
+- groupedProducts: List&lt;GroupedProduct&gt;
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+--
++ abrir(): void
++ registrarBoleto(String nossoNumero, String seuNumero):…)
++ registrarNota(String ref): void
++ descartarNotaRejeitada(): void
++ confirmarPagamento(): void
++ cancelar(String motivo): void
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>490</x><y>511</y><w>258</w><h>340</h></coordinates><panel_attributes>Client
+--
++ id: Long
+- clientName: String
+- nickname: String
+- email: String
+- phoneNumber: String
+- address: String
+- document: String
+- variablePrice: boolean
+- onlyBillet: boolean
+- requiresPurchaseProof: boolean
+- stateRegistration: String
+- stateIndicator: Integer
+- cideCode: String
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+- purchases: List&lt;Purchase&gt;
+- lastPurchaseDate: LocalDate
+- ativo: boolean
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>494</y><w>243</w><h>187</h></coordinates><panel_attributes>GroupedProduct
+--
++ id: Long
+- code: String
+- name: String
+- price: BigDecimal
+- quantity: BigDecimal
+- totalValue: BigDecimal
+- combinedScore: CombinedScore
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>1375</y><w>229</w><h>221</h></coordinates><panel_attributes>CombinedScoreClientChangeLog
+--
++ id: Long
+- combinedScoreId: Long
+- previousClientId: Long
+- newClientId: Long
+- transferredPurchases: int
+- repricedItems: int
+- previousTotal: BigDecimal
+- newTotal: BigDecimal
+- changedByUserId: Long
+- changedByUsername: String
+- changedAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>490</x><y>325</y><w>243</w><h>136</h></coordinates><panel_attributes>ClienteProdutoMapeamento
+--
++ id: Long
+- clienteId: Long
+- codigoProdutoCliente: String
+- fiscalProductId: Long
+- confirmadoEm: LocalDateTime
+- confirmadoPor: Long
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>257</y><w>309</w><h>187</h></coordinates><panel_attributes>Purchase
+--
++ id: Long
+- client: Client
+- purchaseDate: LocalDateTime
+- invoiceProducts: List&lt;InvoiceProduct&gt;
+- total: BigDecimal
+- imagemR2Key: String
+- combinedScoreId: Long
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>1087</y><w>258</w><h>238</h></coordinates><panel_attributes>CombinedScoreRecalculationLog
+--
++ id: Long
+- combinedScoreId: Long
+- periodStart: LocalDateTime
+- periodEnd: LocalDateTime
+- addedPurchaseIds: String
+- removedPurchaseIds: String
+- totalPurchases: int
+- previousTotal: BigDecimal
+- newTotal: BigDecimal
+- recalculatedByUserId: Long
+- recalculatedByUsername: String
+- recalculatedAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>490</x><y>20</y><w>236</w><h>255</h></coordinates><panel_attributes>TabelaPrecoCliente
+--
++ id: Long
+- clienteId: Long
+- competenciaMes: int
+- competenciaAno: int
+- vigenciaInicio: LocalDate
+- vigenciaFim: LocalDate
+- versao: int
+- status: StatusTabelaPreco
+- origemArquivoNome: String
+- importadoEm: LocalDateTime
+- importadoPor: Long
+- confirmadoEm: LocalDateTime
+- confirmadoPor: Long
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1900</x><y>629</y><w>236</w><h>204</h></coordinates><panel_attributes>CapturaNotaPendente
+--
++ id: Long
+- usuarioId: Long
+- dispositivoId: Long
+- r2Key: String
+- contentType: String
+- status: StatusCaptura
+- extracaoJson: String
+- mensagemErro: String
+- criadaEm: LocalDateTime
+- atualizadaEm: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>917</y><w>214</w><h>119</h></coordinates><panel_attributes>CombinedScorePhotoFile
+--
++ id: Long
+- combinedScoreId: Long
+- objectKey: String
+- status: FileStatus
+- createdAt: LocalDateTime
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>20</y><w>324</w><h>170</h></coordinates><panel_attributes>TabelaPrecoClienteItem
+--
++ id: Long
+- tabelaPrecoClienteId: Long
+- codigoProdutoCliente: String
+- nomeProdutoCliente: String
+- preco: BigDecimal
+- fiscalProductId: Long
+- confiancaMatching: Double
+- statusMatch: StatusMatchItemTabelaPreco
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1430</x><y>486</y><w>214</w><h>153</h></coordinates><panel_attributes>CombinedScoreStatusHistory
+--
++ id: Long
+- combinedScoreId: Long
+- fromStatus: Status
+- toStatus: Status
+- changedAt: LocalDateTime
+- changedBy: String
+- reason: String
+bg=#dbe7f3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>20</y><w>265</w><h>221</h></coordinates><panel_attributes>Statement
+--
++ id: Long
+- filePath: byte[]
+- objectKey: String
+- name: String
+- bank: Bank
+- origin: StatementOrigin
+- periodStart: LocalDate
+- periodEnd: LocalDate
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+- transactions: List&lt;Transaction&gt;
+bg=#d9eee4</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>291</y><w>273</w><h>272</h></coordinates><panel_attributes>Transaction
+--
++ id: Long
+- statement: Statement
+- transactionDate: LocalDate
+- codHistory: String
+- history: String
+- amount: BigDecimal
+- category: Category
+- transactionType: TransactionType
+- document: String
+- sourceAgency: String
+- batch: String
+- hash: String
+- updatedAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#d9eee4</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1900</x><y>426</y><w>229</w><h>153</h></coordinates><panel_attributes>DispositivoVinculado
+--
++ id: Long
+- tokenHash: String
+- userId: Long
+- nomeDispositivo: String
+- pareadoEm: LocalDateTime
+- ultimoUsoEm: LocalDateTime
+- revogadoEm: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>883</y><w>214</w><h>85</h></coordinates><panel_attributes>GoogleOAuthToken
+--
++ storeKey: String
+- encryptedValue: byte[]
+- updatedAt: LocalDateTime
+bg=#e1e5ea</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>714</y><w>331</w><h>119</h></coordinates><panel_attributes>ClimateProduct
+--
++ id: Long
+- name: String
+- temperatureCategory: TemperatureCategory
+- peakSalesMonths: List&lt;Month&gt;
+- lowSalesMonths: List&lt;Month&gt;
+bg=#e9dff3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>841</y><w>295</w><h>204</h></coordinates><panel_attributes>CieloRecebimento
+--
++ id: Long
+- estabelecimento: String
+- dataPagamento: LocalDate
+- formaCategoria: CieloFormaCategoria
+- formaRotulo: String
+- estimado: boolean
+- qtdVendas: int
+- brutoCent: long
+- taxaCent: long
+- liquidoCent: long
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>1095</y><w>200</w><h>102</h></coordinates><panel_attributes>CieloRecebimentoDiaVenda
+--
++ id: Long
+- recebimentoId: Long
+- dataVenda: LocalDate
+- qtd: int
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>520</y><w>207</w><h>119</h></coordinates><panel_attributes>CieloAlerta
+--
++ id: Long
+- estabelecimento: String
+- tipo: CieloAlertaTipo
+- vendaId: Long
+- texto: String
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>20</y><w>309</w><h>450</h></coordinates><panel_attributes>CieloVenda
+--
++ id: Long
+- estabelecimento: String
+- dataVenda: LocalDate
+- horaVenda: LocalTime
+- formaPagamento: String
+- formaCategoria: CieloFormaCategoria
+- bandeira: String
+- valorBrutoCent: long
+- taxaCent: long
+- valorLiquidoCent: Long
+- status: String
+- statusCategoria: CieloStatusCategoria
+- motivo: String
+- dataLancamento: LocalDate
+- dataPrevistaPagamento: LocalDate
+- estimado: boolean
+- origem: CieloOrigem
+- nsu: String
+- codigoAutorizacao: String
+- numeroMaquina: String
+- tipoCaptura: String
+- parcelas: Integer
+--
++ chave(): String
++ rotuloForma(): String
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>1510</y><w>214</w><h>153</h></coordinates><panel_attributes>CieloImportacaoLog
+--
++ id: Long
+- estabelecimento: String
+- usuario: String
+- enviadoEm: LocalDateTime
+- arquivos: String
+- resultado: String
+- detalhes: String
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2840</x><y>689</y><w>207</w><h>102</h></coordinates><panel_attributes>CieloRecusada
+--
++ id: Long
+- vendaId: Long
+- refeita: boolean
+- refeitaPorVendaId: Long
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>1248</y><w>236</w><h>212</h></coordinates><panel_attributes>CieloCarga
+--
++ estabelecimento: String
+- historicoInicio: LocalDate
+- historicoFim: LocalDate
+- hojeData: LocalDate
+- hojeAteHora: LocalTime
+- atualizadoEm: LocalDateTime
+- atualizadoPor: String
+- avisos: String
+--
++ periodoInicio(): LocalDate
++ periodoFim(): LocalDate
+bg=#f4ecc9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2370</x><y>918</y><w>360</w><h>280</h></coordinates><panel_attributes>FiscalNoteAnnulment
+--
++ id: Long
+- originalRef: String
+- originalNumber: String
+- originalAccessKey: String
+- annulmentRef: String
+- status: AnnulmentStatus
+- annulmentNumber: String
+- annulmentAccessKey: String
+- sefazStatus: String
+- sefazMessage: String
+- activeSlot: Integer
+- createdAt: LocalDateTime
+- updatedAt: LocalDateTime
+--
++ applyStatus(AnnulmentStatus newStatus): void
+bg=#f6e0d6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>960</x><y>1086</y><w>229</w><h>255</h></coordinates><panel_attributes>FiscalNoteXmlStorage
+--
++ id: Long
+- ref: String
+- nfNumber: String
+- clientName: String
+- totalValue: BigDecimal
+- issuedAt: LocalDate
+- xmlContent: String
+- objectKey: String
+- danfeObjectKey: String
+- status: FileStatus
+- combinedScoreId: Long
+- cancelledAt: LocalDateTime
+- createdAt: LocalDateTime
+bg=#f6e0d6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>1960</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+FileStatus
+--
+ACTIVE
+CANCELLED
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>200</x><y>1960</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Role
+--
+MANAGER
+EMPLOYEE
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>380</x><y>1960</y><w>192</w><h>129</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+ExternalOperationStatus
+--
+STARTED
+EXTERNAL_CONFIRMED
+UNKNOWN
+SUCCEEDED
+FAILED
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>602</x><y>1960</y><w>178</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+ExternalOperationType
+--
+NFE_ISSUE
+NFE_CANCEL
+BILLET_ISSUE
+BILLET_CANCEL
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>810</x><y>1960</y><w>163</w><h>95</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+NotificationChannel
+--
+EMAIL
+WHATSAPP
+BOTH
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1003</x><y>1960</y><w>178</w><h>95</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+NotificationRecipient
+--
+ACCOUNTING
+CLIENT
+MANAGER
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1211</x><y>1960</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+IdentifierType
+--
+ACCOUNT
+IP
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1391</x><y>1960</y><w>150</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+FailureReason
+--
+USER_NOT_FOUND
+BAD_PASSWORD
+ACCOUNT_LOCKED
+IP_LOCKED
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1571</x><y>1960</y><w>178</w><h>129</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Status
+--
+PENDENTE
+PAGO
+CANCELADO
+CANCELADO_BOLETO
+CANCELADO_NOTA_FISCAL
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1779</x><y>1960</y><w>150</w><h>95</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+StatusTabelaPreco
+--
+RASCUNHO
+EM_REVISAO
+CONFIRMADA
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1959</x><y>1960</y><w>150</w><h>146</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+StatusCaptura
+--
+RECEBIDA
+EXTRAINDO
+PRONTA
+ERRO
+CONFIRMADA
+DESCARTADA
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2139</x><y>1960</y><w>214</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+StatusMatchItemTabelaPreco
+--
+SUGERIDO
+CONFIRMADO
+SEM_CORRESPONDENCIA
+EDITADO_MANUALMENTE
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2383</x><y>1960</y><w>170</w><h>231</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Category
+--
+VENDAS_CARTAO
+VENDAS_PIX
+SERVICOS_BANCARIOS
+FORNECEDOR
+FAMILIA
+FUNCIONARIO
+SERVICOS_TELEFONICOS
+CEMIG
+COPASA
+FISCAL
+IMPOSTOS
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2583</x><y>1960</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+StatementOrigin
+--
+PDF_UPLOAD
+API
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2763</x><y>1960</y><w>150</w><h>95</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Bank
+--
+BANCO_DO_BRASIL
+SICOOB
+UNKNOWN
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>2943</x><y>1960</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+TransactionType
+--
+DEBITO
+CREDITO
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>20</x><y>2231</y><w>163</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+TemperatureCategory
+--
+CONGELANDO
+FRIO
+AMENO
+QUENTE
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>213</x><y>2231</y><w>150</w><h>248</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+Month
+--
+JANEIRO
+FEVEREIRO
+MARCO
+ABRIL
+MAIO
+JUNHO
+JULHO
+AGOSTO
+SETEMBRO
+OUTUBRO
+NOVEMBRO
+DEZEMBRO
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>393</x><y>2231</y><w>163</w><h>163</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+CieloFormaCategoria
+--
+CREDITO_A_VISTA
+DEBITO_A_VISTA
+CREDITO_PRE_PAGO
+DEBITO_PRE_PAGO
+PIX
+VALE
+OUTRA
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>586</x><y>2231</y><w>170</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+CieloStatusCategoria
+--
+APROVADA
+RECUSADA
+CANCELADA
+OUTRO
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>786</x><y>2231</y><w>150</w><h>78</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+CieloOrigem
+--
+HISTORICO
+HOJE
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>966</x><y>2231</y><w>170</w><h>146</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+CieloAlertaTipo
+--
+CANCELAMENTO
+STATUS_NAO_TRATADO
+VENDA_PARCELADA
+DIVERGENCIA_LIQUIDO
+FORMA_DESCONHECIDA
+VENDA_SEM_ESTIMATIVA
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1166</x><y>2231</y><w>150</w><h>112</h></coordinates><panel_attributes>&lt;&lt;enumeration&gt;&gt;
+AnnulmentStatus
+--
+PROCESSING
+AUTHORIZED
+REJECTED
+CANCELLED
+bg=#f3f4f6</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1075</x><y>228</y><w>580</w><h>571</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+combined_score_id</panel_attributes><additional_attributes>0;571;580;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2015</x><y>503</y><w>4</w><h>229</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+dispositivo_id</panel_attributes><additional_attributes>4;229;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2018</x><y>105</y><w>1</w><h>626</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+usuario_id</panel_attributes><additional_attributes>0;626;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2944</x><y>245</y><w>51</w><h>335</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+venda_id</panel_attributes><additional_attributes>0;335;51;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2940</x><y>943</y><w>48</w><h>203</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+recebimento_id</panel_attributes><additional_attributes>0;203;48;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2944</x><y>245</y><w>51</w><h>495</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+refeita_por_venda_id</panel_attributes><additional_attributes>0;495;51;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2944</x><y>245</y><w>51</w><h>495</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+venda_id</panel_attributes><additional_attributes>0;495;51;0</additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>393</y><w>8</w><h>288</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+cliente_id</panel_attributes><additional_attributes>0;0;8;288</additional_attributes></element><element><id>Relation</id><coordinates><x>178</x><y>359</y><w>434</w><h>34</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+fiscal_product_id</panel_attributes><additional_attributes>434;34;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1067</x><y>228</y><w>587</w><h>749</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+combined_score_id</panel_attributes><additional_attributes>0;749;587;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>228</y><w>1035</w><h>453</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+client_id</panel_attributes><additional_attributes>1035;0;0;453</additional_attributes></element><element><id>Relation</id><coordinates><x>2015</x><y>105</y><w>4</w><h>398</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+user_id</panel_attributes><additional_attributes>0;398;4;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1075</x><y>228</y><w>580</w><h>986</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;986;580;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1082</x><y>228</y><w>573</w><h>360</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+combined_score_id</panel_attributes><additional_attributes>0;360;573;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1067</x><y>114</y><w>48</w><h>237</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+purchase_id</panel_attributes><additional_attributes>0;0;48;237</additional_attributes></element><element><id>Relation</id><coordinates><x>127</x><y>359</y><w>51</w><h>237</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+fiscal_product_id</panel_attributes><additional_attributes>0;237;51;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>351</y><w>496</w><h>331</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+client_id</panel_attributes><additional_attributes>496;0;0;331</additional_attributes></element><element><id>Relation</id><coordinates><x>1115</x><y>228</y><w>540</w><h>123</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;123;540;0</additional_attributes></element><element><id>Relation</id><coordinates><x>2007</x><y>105</y><w>11</w><h>203</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+user_id</panel_attributes><additional_attributes>0;203;11;0</additional_attributes></element><element><id>Relation</id><coordinates><x>178</x><y>105</y><w>4</w><h>254</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=0..1
+fiscal_product_id</panel_attributes><additional_attributes>4;0;0;254</additional_attributes></element><element><id>Relation</id><coordinates><x>182</x><y>105</y><w>426</w><h>43</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+tabela_preco_cliente_id</panel_attributes><additional_attributes>0;0;426;43</additional_attributes></element><element><id>Relation</id><coordinates><x>608</x><y>148</y><w>11</w><h>534</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+cliente_id</panel_attributes><additional_attributes>0;0;11;534</additional_attributes></element><element><id>Relation</id><coordinates><x>2503</x><y>131</y><w>4</w><h>297</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+statement_id</panel_attributes><additional_attributes>4;297;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1545</x><y>228</y><w>110</w><h>1258</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;1258;110;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>681</y><w>926</w><h>805</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+previous_client_id</panel_attributes><additional_attributes>926;805;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>681</y><w>926</w><h>805</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+new_client_id</panel_attributes><additional_attributes>926;805;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1545</x><y>105</y><w>474</w><h>1381</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+changed_by_user_id</panel_attributes><additional_attributes>0;1381;474;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1559</x><y>228</y><w>95</w><h>978</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;978;95;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1559</x><y>105</y><w>459</w><h>1101</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+recalculated_by_user_id</panel_attributes><additional_attributes>0;1101;459;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1537</x><y>228</y><w>117</w><h>335</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;335;117;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1654</x><y>228</y><w>1</w><h>635</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+combined_score_id</panel_attributes><additional_attributes>0;635;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1115</x><y>351</y><w>427</w><h>1398</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+purchase_id</panel_attributes><additional_attributes>427;1398;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>681</y><w>922</w><h>1067</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+previous_client_id</panel_attributes><additional_attributes>922;1067;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>619</x><y>681</y><w>922</w><h>1067</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+new_client_id</panel_attributes><additional_attributes>922;1067;0;0</additional_attributes></element><element><id>Relation</id><coordinates><x>1541</x><y>105</y><w>477</w><h>1643</h></coordinates><panel_attributes>lt=.
+m1=*
+m2=0..1
+changed_by_user_id</panel_attributes><additional_attributes>0;1643;477;0</additional_attributes></element></diagram>

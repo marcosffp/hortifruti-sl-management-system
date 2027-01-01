@@ -1,0 +1,15 @@
+abas=1
+aba[0] nome=Extrato
+  primeiraLinha=0 ultimaLinha=1 linhasFisicas=2
+  mescladas=[A1:D1]
+  larguras=0=3072 1=3584 2=10752 3=6144
+  linha 0
+    A1 STRING "EXTRATO CONTA CORRENTE" | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    B1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    C1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+    D1 BLANK | fonte[negrito=true pt=14 cor=8] | fundo[padrao=NO_FILL cor=64] | alinh=GENERAL/BOTTOM | formato=General
+  linha 1
+    A2 STRING "DATA" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    B2 STRING "DOCUMENTO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    C2 STRING "HISTÓRICO" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General
+    D2 STRING "VALOR" | fonte[negrito=true pt=11 cor=8] | fundo[padrao=SOLID_FOREGROUND cor=22] | alinh=GENERAL/BOTTOM | formato=General

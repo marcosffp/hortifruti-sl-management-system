@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.hortifruti.sl</groupId>
+    <artifactId>hortifruti</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Hortifruti SL</name>
+    <description>Demo project for Spring Boot</description>
+
+    <properties>
+        <java.version>25</java.version>
+        <!-- Build reproduzível: fixa a data gravada nas entradas do JAR (Spring Boot e maven-jar-plugin a respeitam).
+             Sem isto, o MESMO commit gera JARs com SHA-256 diferente a cada build (só muda o carimbo de tempo das
+             entradas do ZIP), e é impossível provar que o JAR validado no CI é o que o Dockerfile produz no deploy.
+             É uma constante de propósito: o carimbo identifica "build reproduzível", não a data do release. -->
+        <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+        <!-- springdoc 3.3.x é a linha construída sobre o Spring Boot 4.2 (swagger-core 3.0 / mappers Jackson 3),
+             acompanhando o parent 4.2.1. A 3.2.0 era a última linha do Boot 4.1.x; não voltar a ela sem voltar o Boot. -->
+        <springdoc.version>3.3.1</springdoc.version>
+        <javajwt.version>4.6.2</javajwt.version>
+        <mapstruct.version>1.7.0</mapstruct.version>
+        <!-- O BOM do Spring Boot 4.2.1 gerencia o surefire 3.6.1; sobrescreve a propriedade do BOM (única fonte da
+             versão do plugin). Rever ao subir o Spring Boot para uma versão cujo BOM já gerencie 3.7+. -->
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <lombokmapstruct.version>0.2.0</lombokmapstruct.version>
+        <spotless.version>3.12.0</spotless.version>
+        <!-- O Spotless >= 3.10 exige google-java-format >= 1.30.0 no JDK 25. 1.36.1 não reformata nenhum arquivo
+             do projeto (spotless:check limpo). Não subir para 2.x sem avaliar: aplica limpezas não-whitespace. -->
+        <googleformat.version>1.36.1</googleformat.version>
+        <lombok.version>1.18.48</lombok.version>
+        <poi-ooxml.version>6.0.1</poi-ooxml.version>
+        <pdfbox.version>3.0.8</pdfbox.version>
+        <metadata-extractor.version>2.22.0</metadata-extractor.version>
+        <httpclient5.version>5.7</httpclient5.version>
+        <!-- O httpclient5 5.7 exige httpcore5 5.5.x, mas o BOM do Spring Boot gerencia 5.4.4 (verificado também no
+             4.2.1, que ainda gerencia httpclient5 5.6.5 e httpcore5 5.4.4), que prevaleceria e causa
+             NoSuchFieldError (PercentCodec.HTTP_TOKEN) em runtime. Sobrescreve a propriedade do BOM
+             (httpcore5 e httpcore5-h2). Rever ao subir o Spring Boot para uma versão cujo BOM gerencie 5.5+. -->
+        <httpcore5.version>5.5.1</httpcore5.version>
+        <guava.version>33.8.0-jre</guava.version>
+        <!-- A 2.9.4 não segue redirects 3xx automaticamente e valida o Location dos uploads resumable
+             (GoogleApiClientHardeningTest). O sufixo -2.9.4 das revisões Drive/Gmail acompanha o client. -->
+        <google.api.client.version>2.9.4</google.api.client.version>
+        <google-api-services-drive.version>v3-rev20261211-2.9.4</google-api-services-drive.version>
+        <google-api-services-gmail.version>v1-rev20261201-2.9.4</google-api-services-gmail.version>
+        <commons-csv.version>1.14.1</commons-csv.version>
+        <!-- 8.10.1 é a última versão do artefato bucket4j-core. Bandwidth.classic e Refill estão @Deprecated
+             (ainda funcionam); a migração para bucket4j_jdk17-core e Bandwidth.builder() fica para outra etapa. -->
+        <bucket4j.version>8.10.1</bucket4j.version>
+        <awssdk.version>2.61.9</awssdk.version>
+        <!-- Fuso dos testes (surefire). Padrão = fuso do negócio; o CI roda também em UTC
+             (-Dtest.tz=UTC), que é o fuso do servidor. -->
+        <jacoco.version>0.8.16</jacoco.version>
+        <test.tz>America/Sao_Paulo</test.tz>
+        <!-- O jacoco:prepare-agent preenche argLine com o agente; vazio aqui para o
+             `@{argLine}` do surefire não falhar quando o agente não for preparado. -->
+        <argLine></argLine>
+    </properties>
+
+    <!-- Guava chega só por transitiva (bibliotecas Google) e não é gerenciado pelo Spring Boot; fixado
+         acima da versão afetada por GHSA-xxph-c9ww-hj94 (corrigida em 33.7.2). -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- Só usado para expor /actuator/health, público e sem detalhes (ver
+             management.endpoints.web.exposure.include em application.properties e o
+             requestMatcher em SecurityConfig): dá ao Railway um endpoint de prontidão explícito
+             pra apontar o healthcheckPath do deploy (ver railway.json), em vez de inferir "subiu"
+             só pela porta abrir. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- No Spring Boot 4, FlywayAutoConfiguration saiu do spring-boot-autoconfigure e virou
+             o módulo separado spring-boot-flyway — só é registrado via este starter. Depender só
+             de flyway-core/flyway-mysql (como antes) faz o Flyway funcionar como biblioteca pura,
+             sem nenhuma integração com Spring: spring.flyway.* fica todo inerte, sem erro nem log,
+             e flyway_schema_history nunca é criada (era a causa de V9/V12 nunca rodarem). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Etapa 0: ArchUnit em modo diagnóstico (nenhuma regra falha o build) -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.5.1</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Etapa 1: MySQL real (Docker) para provar locks, rollback e concorrência que mocks não provam.
+             Escopo test; versão gerenciada pelo BOM do Spring Boot. Os testes que a usam se ignoram
+             sozinhos quando não há Docker (@Testcontainers(disabledWithoutDocker = true)). -->
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-mysql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.auth0</groupId>
+            <artifactId>java-jwt</artifactId>
+            <version>${javajwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${mapstruct.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>${mapstruct.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi-ooxml.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.drewnoakes</groupId>
+            <artifactId>metadata-extractor</artifactId>
+            <version>${metadata-extractor.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-json</artifactId>
+        </dependency>
+        <!-- Jackson: o código do projeto usa Jackson 3 (tools.jackson, trazido pelo starter-json). O Jackson 2
+             (com.fasterxml: core, databind, annotations) NÃO é declarado aqui; continua no classpath só como
+             transitivo de java-jwt (TokenConfiguration) e sendgrid-java (SendGridEmailSender), que o usam
+             internamente, e o jackson-annotations 2.x é o pacote oficial de anotações também do Jackson 3.
+             Sem exclusions de propósito. Ver docs/etapa-7-relatorio-final-2026-12-30.md. -->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>${httpclient5.version}</version>
+        </dependency>
+        <dependency>
+            <!-- com.github.vladimir-bukhtoyarov é o groupId antigo/descontinuado do Bucket4j;
+                 o projeto migrou para com.bucket4j (mesma versão continua publicada aqui). -->
+            <groupId>com.bucket4j</groupId>
+            <artifactId>bucket4j-core</artifactId>
+            <version>${bucket4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.api-client</groupId>
+            <artifactId>google-api-client</artifactId>
+            <version>${google.api.client.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.apis</groupId>
+            <artifactId>google-api-services-drive</artifactId>
+            <version>${google-api-services-drive.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.apis</groupId>
+            <artifactId>google-api-services-gmail</artifactId>
+            <version>${google-api-services-gmail.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-csv</artifactId>
+            <version>${commons-csv.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sendgrid</groupId>
+            <artifactId>sendgrid-java</artifactId>
+            <!-- 4.10.3: o bcprov passa de jdk15on 1.70 (descontinuado, 5 avisos) para jdk18on em escopo test. -->
+            <version>4.10.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${awssdk.version}</version>
+            <!-- O projeto só usa o S3Client SÍNCRONO (R2Config), cujo transporte é o apache5-client. O
+                 netty-nio-client é o transporte do cliente ASSÍNCRONO (S3AsyncClient), que não é usado; vinha
+                 só como dependência de runtime do módulo s3 e levava ~16 JARs do Netty para o pacote. Se algum
+                 dia o S3AsyncClient/TransferManager for adotado, remover esta exclusão. -->
+            <exclusions>
+                <exclusion>
+                    <groupId>software.amazon.awssdk</groupId>
+                    <artifactId>netty-nio-client</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Falha cedo e com mensagem clara se o JDK não for o do projeto (Etapa 6). O Spotless
+                 (google-java-format) quebra no JDK 27 com `NoSuchFieldError` e o Dockerfile e o CI usam
+                 o 25; sem esta regra o erro aparece longe da causa. Use o JDK 25 (README, "Ambiente"). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.8.0</version>
+                <executions>
+                    <execution>
+                        <id>jdk-do-projeto</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[25,26)</version>
+                                    <message>JDK 25 é obrigatório (encontrado: ${java.runtime.version}). Aponte JAVA_HOME para um JDK 25. Ver CONTRIBUTING.md, seção "Ambiente de desenvolvimento".</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <!-- Versão mínima do Maven = a do Wrapper (.mvn/wrapper/maven-wrapper.properties). Quem usar um
+                         `mvn` global mais antigo recebe a falha aqui, com a instrução de usar `./mvnw`. -->
+                    <execution>
+                        <id>maven-do-projeto</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>[3.10.3,)</version>
+                                    <message>Maven 3.10.3 ou superior é obrigatório (encontrado: ${maven.version}). Use o Maven Wrapper: ./mvnw (mvnw.cmd no Windows). Ver CONTRIBUTING.md, seção "Ambiente de desenvolvimento".</message>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    <!-- Impede a volta do BouncyCastle `jdk15on` (descontinuado; GHSA-hr8g-6v94-x4m9 sem correção).
+                         Chegava por sendgrid-java <= 4.10.0. Alternativa suportada: `*-jdk18on`. -->
+                    <execution>
+                        <id>bloquear-bouncycastle-jdk15on</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <excludes>
+                                        <exclude>org.bouncycastle:*-jdk15on</exclude>
+                                    </excludes>
+                                    <message>BouncyCastle jdk15on está descontinuado e vulnerável; use a linha jdk18on.</message>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombokmapstruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Amapstruct.defaultComponentModel=spring</arg>
+                        <arg>-Amapstruct.verbose=true</arg>
+                        <arg>-Amapstruct.defaultInjectionStrategy=constructor</arg>
+                        <arg>-Amapstruct.defaultGeneratedAnnotation=jakarta</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine} -Duser.timezone=${test.tz}</argLine>
+                </configuration>
+            </plugin>
+            <!-- Cobertura: só RELATÓRIO (target/site/jacoco), sem limite mínimo. Não falha o build. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                        <configuration>
+                            <!-- Instrumenta só o código do projeto. O relatório já só cobre target/classes, então a
+                                 cobertura medida é idêntica; sem isto o agente também instrumentava Spring, Hibernate etc.
+                                 (ganho local ≈ 3 s; em CI não distinguível do ruído). -->
+                            <includes>
+                                <include>com/hortifruti/**</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.version}</version>
+                <configuration>
+                    <java>
+                        <googleJavaFormat>
+                            <version>${googleformat.version}</version>
+                            <style>GOOGLE</style>
+                        </googleJavaFormat>
+                        <removeUnusedImports/>
+                        <importOrder/>
+                    </java>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- Perfil OPT-IN de análise estática de segurança (SpotBugs + Find Security Bugs). Não faz parte
+         do build padrão: só roda com `-Psast` (workflow backend-ci, job "SAST"). Substitui o CodeQL, que
+         exige GitHub Code Security (pago) em repositório privado. Ver Documentacao/ci-cd.md, seção 5. -->
+    <profiles>
+        <profile>
+            <id>sast</id>
+            <properties>
+                <spotbugs.exclude.file>config/spotbugs/spotbugs-security-exclude.xml</spotbugs.exclude.file>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.spotbugs</groupId>
+                        <artifactId>spotbugs-maven-plugin</artifactId>
+                        <version>4.10.5.0</version>
+                        <configuration>
+                            <effort>Max</effort>
+                            <threshold>Medium</threshold>
+                            <failOnError>true</failOnError>
+                            <includeFilterFile>config/spotbugs/spotbugs-security-include.xml</includeFilterFile>
+                            <excludeFilterFile>${spotbugs.exclude.file}</excludeFilterFile>
+                            <!-- Sanitizador próprio de log (LogSanitizer), declarado e testado; ver o arquivo. -->
+                            <jvmArgs>-Dfindsecbugs.taint.customconfigfile=${project.basedir}/config/spotbugs/spotbugs-taint-custom.txt</jvmArgs>
+                            <plugins>
+                                <plugin>
+                                    <groupId>com.h3xstream.findsecbugs</groupId>
+                                    <artifactId>findsecbugs-plugin</artifactId>
+                                    <version>1.14.0</version>
+                                </plugin>
+                            </plugins>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

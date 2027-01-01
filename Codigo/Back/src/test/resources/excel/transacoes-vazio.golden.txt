@@ -1,0 +1,11 @@
+abas=1
+aba[0] nome=Relatório de Transações
+  primeiraLinha=0 ultimaLinha=0 linhasFisicas=1
+  mescladas=[]
+  larguras=0=auto 1=auto 2=auto 3=15360 4=3840
+  linha 0
+    A1 STRING "Data" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    B1 STRING "Banco" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    C1 STRING "Categoria" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    D1 STRING "Descrição" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
+    E1 STRING "R$ Valor" | fonte[negrito=true pt=11 cor=9] | fundo[padrao=SOLID_FOREGROUND cor=8] | alinh=CENTER/CENTER | formato=General
